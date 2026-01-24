@@ -22,7 +22,7 @@ A powerful, elegant, and lightweight PHP MVC framework built on top of the [Arpo
 You can create a new project using Composer:
 
 ```bash
-composer create-project arponascension1/arpon-mvc your-project-name
+composer create-project arpon/mvc your-project-name
 ```
 
 The installation process will automatically:
@@ -43,7 +43,7 @@ php artisan key:gen
 You can use the built-in PHP server:
 
 ```bash
-php -S localhost:8000 -t public
+php artisan serve
 ```
 
 Then visit `http://localhost:8000` in your browser.
