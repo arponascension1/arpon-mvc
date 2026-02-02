@@ -1,5 +1,7 @@
 <?php
 
+use PDO;
+
 return [
 
     /*
@@ -12,10 +14,12 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Database Fetch Mode
+    | PDO Fetch Style
     |--------------------------------------------------------------------------
     |
-    | This option determines the default fetch mode for the database.
+    | By default, database results will be returned as instances of the PHP
+    | stdClass object; however, you may desire to retrieve records in an
+    | array format for simplicity. Here you can tweak that behavior.
     |
     */
 
@@ -25,6 +29,9 @@ return [
     |--------------------------------------------------------------------------
     | Database Connections
     |--------------------------------------------------------------------------
+    |
+    | Supported: "mysql", "sqlite"
+    |
     */
 
     'connections' => [
@@ -42,8 +49,8 @@ return [
             'url' => env('DATABASE_URL'),
             'host' => env('DB_HOST', '127.0.0.1'),
             'port' => env('DB_PORT', '3306'),
-            'database' => env('DB_DATABASE', 'arpon'),
-            'username' => env('DB_USERNAME', 'root'),
+            'database' => env('DB_DATABASE', 'forge'),
+            'username' => env('DB_USERNAME', 'forge'),
             'password' => env('DB_PASSWORD', ''),
             'unix_socket' => env('DB_SOCKET', ''),
             'charset' => 'utf8mb4',

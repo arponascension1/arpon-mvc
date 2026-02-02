@@ -8,20 +8,18 @@ return [
     |--------------------------------------------------------------------------
     */
 
-    'default' => env('LOG_CHANNEL', 'stack'),
+    'default' => env('LOG_CHANNEL', 'single'),
 
     /*
     |--------------------------------------------------------------------------
     | Log Channels
     |--------------------------------------------------------------------------
+    |
+    | Supported drivers: "single", "daily"
+    |
     */
 
     'channels' => [
-        'stack' => [
-            'driver' => 'stack',
-            'channels' => ['single'],
-            'ignore_exceptions' => false,
-        ],
 
         'single' => [
             'driver' => 'single',
@@ -36,21 +34,6 @@ return [
             'days' => 14,
         ],
 
-        'errorlog' => [
-            'driver' => 'errorlog',
-            'level' => env('LOG_LEVEL', 'debug'),
-        ],
-
-        'syslog' => [
-            'driver' => 'syslog',
-            'level' => env('LOG_LEVEL', 'debug'),
-        ],
-
-        'mail' => [
-            'driver' => 'single',
-            'path' => storage_path('logs/mail.log'),
-            'level' => 'debug',
-        ],
     ],
 
 ];

@@ -1,7 +1,5 @@
 <?php
 
-use App\Models\User;
-
 return [
 
     /*
@@ -12,7 +10,6 @@ return [
 
     'defaults' => [
         'guard' => 'web',
-        'provider' => 'users',
         'passwords' => 'users',
     ],
 
@@ -20,6 +17,9 @@ return [
     |--------------------------------------------------------------------------
     | Authentication Guards
     |--------------------------------------------------------------------------
+    |
+    | Supported: "session", "token"
+    |
     */
 
     'guards' => [
@@ -39,12 +39,15 @@ return [
     |--------------------------------------------------------------------------
     | User Providers
     |--------------------------------------------------------------------------
+    |
+    | Supported: "eloquent"
+    |
     */
 
     'providers' => [
         'users' => [
             'driver' => 'eloquent',
-            'model' => User::class,
+            'model' => App\Models\User::class,
         ],
     ],
 
@@ -57,7 +60,7 @@ return [
     'passwords' => [
         'users' => [
             'provider' => 'users',
-            'table' => 'password_reset_tokens',
+            'table' => 'password_resets',
             'expire' => 60,
             'throttle' => 60,
         ],
