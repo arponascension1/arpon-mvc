@@ -1,7 +1,5 @@
 <?php
 
-use PDO;
-
 return [
 
     /*
@@ -14,12 +12,10 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | PDO Fetch Style
+    | Database Fetch Mode
     |--------------------------------------------------------------------------
     |
-    | By default, database results will be returned as instances of the PHP
-    | stdClass object; however, you may desire to retrieve records in an
-    | array format for simplicity. Here you can tweak that behavior.
+    | This option determines the default fetch mode for the database.
     |
     */
 
@@ -29,9 +25,6 @@ return [
     |--------------------------------------------------------------------------
     | Database Connections
     |--------------------------------------------------------------------------
-    |
-    | Supported: "mysql", "sqlite"
-    |
     */
 
     'connections' => [
@@ -39,7 +32,7 @@ return [
         'sqlite' => [
             'driver' => 'sqlite',
             'url' => env('DATABASE_URL'),
-            'database' => env('DB_DATABASE', database_path('database.sqlite')),
+            'database' => database_path(env('DB_DATABASE', 'database.sqlite')),
             'prefix' => '',
             'foreign_key_constraints' => env('DB_FOREIGN_KEYS', true),
         ],
@@ -49,8 +42,8 @@ return [
             'url' => env('DATABASE_URL'),
             'host' => env('DB_HOST', '127.0.0.1'),
             'port' => env('DB_PORT', '3306'),
-            'database' => env('DB_DATABASE', 'forge'),
-            'username' => env('DB_USERNAME', 'forge'),
+            'database' => env('DB_DATABASE', 'arpon'),
+            'username' => env('DB_USERNAME', 'root'),
             'password' => env('DB_PASSWORD', ''),
             'unix_socket' => env('DB_SOCKET', ''),
             'charset' => 'utf8mb4',
